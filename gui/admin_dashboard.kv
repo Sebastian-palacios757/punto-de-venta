@@ -1,0 +1,125 @@
+<AdminDashboardScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        MDTopAppBar:
+            id: top_bar
+            title: "Resumen General"
+        MDBoxLayout:
+            orientation: 'horizontal'
+            MDBoxLayout:
+                orientation: 'vertical'
+                size_hint_x: None
+                width: "250dp"
+                md_bg_color: app.theme_cls.bg_light
+                padding: "12dp"
+                spacing: "12dp"
+                Image:
+                    source: "assets/logo.png"
+                    size_hint_y: None
+                    height: "120dp"
+                    allow_stretch: True
+                MDLabel:
+                    text: "  El Buen Chorizo"
+                    font_style: "H6"
+                    adaptive_height: True
+                ScrollView:
+                    MDList:
+                        OneLineIconListItem:
+                            text: "Resumen"
+                            on_release: root.change_screen('welcome')
+                            IconLeftWidget:
+                                icon: "view-dashboard"
+                        OneLineIconListItem:
+                            text: "Inventario"
+                            on_release: root.change_screen("product_manager")
+                            IconLeftWidget:
+                                icon: "package-variant-closed"
+                        OneLineIconListItem:
+                            text: "Proveedores"
+                            on_release: root.change_screen("providers_manager")
+                            IconLeftWidget:
+                                icon: "truck-delivery"
+                        OneLineIconListItem:
+                            text: "Reportes"
+                            on_release: root.change_screen("reports")
+                            IconLeftWidget:
+                                icon: "chart-bar"
+                        OneLineIconListItem:
+                            text: "Clientes"
+                            on_release: root.change_screen("clients")
+                            IconLeftWidget:
+                                icon: "account-multiple"
+                        OneLineIconListItem:
+                            text: "Configuración"
+                            on_release: root.change_screen("settings")
+                            IconLeftWidget:
+                                icon: "cog"
+                MDRaisedButton:
+                    text: "Cerrar Sesión"
+                    on_release: root.logout()
+                    pos_hint: {"center_x": .5}
+            ScreenManager:
+                id: screen_manager
+                MDScreen: 
+                    name: 'welcome'
+                    MDBoxLayout:
+                        orientation: 'vertical'
+                        padding: "20dp"
+                        spacing: "20dp"
+                        MDBoxLayout:
+                            adaptive_height: True
+                            MDLabel:
+                                text: "Resumen General"
+                                font_style: "H6"
+                                adaptive_height: True
+                            Widget:
+                            MDIconButton:
+                                icon: "refresh"
+                                on_release: root.update_summary_data()
+                        MDGridLayout:
+                            cols: 2
+                            spacing: "20dp"
+                            MDCard:
+                                orientation: 'vertical'
+                                padding: "15dp" 
+                                md_bg_color: "#3F3F3F"
+                                MDLabel:
+                                    text: "Total de Ventas" 
+                                    font_style: "Button" 
+                                    theme_text_color: "Secondary"
+                                MDLabel:
+                                    text: root.total_sales_summary 
+                                    font_style: "H4"
+                            MDCard:
+                                orientation: 'vertical' 
+                                padding: "15dp" 
+                                md_bg_color: "#3F3F3F"
+                                MDLabel:
+                                    text: "Valor del Inventario" 
+                                    font_style: "Button" 
+                                    theme_text_color: "Secondary"
+                                MDLabel:
+                                    text: root.inventory_value_summary 
+                                    font_style: "H4"
+                            MDCard:
+                                orientation: 'vertical' 
+                                padding: "15dp" 
+                                md_bg_color: "#3F3F3F"
+                                MDLabel:
+                                    text: "Productos Registrados"
+                                    font_style: "Button" 
+                                    theme_text_color: "Secondary"
+                                MDLabel:
+                                    text: root.product_count_summary 
+                                    font_style: "H4"
+                ProductManagerScreen:
+                    name: 'product_manager'
+                ProvidersScreen:
+                    name: 'providers_manager'
+                ClientsScreen:
+                    name: "clients"
+                ReportsScreen:
+                    name: 'reports'
+                SettingsScreen:
+                    name: 'settings'
+    

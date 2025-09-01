@@ -1,0 +1,21 @@
+#:kivy 2.3.0
+#:import MDBoxLayout kivymd.uix.boxlayout.MDBoxLayout
+#:import MDList kivymd.uix.list.MDList
+#:import ScrollView kivy.uix.scrollview.ScrollView
+#:import ThreeLineAvatarIconListItem kivymd.uix.list.ThreeLineAvatarIconListItem
+#:import IconLeftWidget kivymd.uix.list.IconLeftWidget
+
+<ProductManagerScreen>:
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: "8dp", "8dp"
+
+        # Contenido: lista de productos
+        ScrollView:
+            MDList:
+                id: product_list
+                # Estilo más limpio
+                spacing: "2dp"
+                padding: "4dp"
+
+    # NOTA: Se elimina el FAB flotante; ahora el "+" vive en el Top Bar

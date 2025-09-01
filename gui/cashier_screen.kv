@@ -1,0 +1,240 @@
+#:kivy 2.1.0
+#:import dp kivy.metrics.dp
+#:import MDList kivymd.uix.list.MDList
+#:import TwoLineListItem kivymd.uix.list.TwoLineListItem
+#:import OneLineIconListItem kivymd.uix.list.OneLineIconListItem
+#:import IconLeftWidget kivymd.uix.list.IconLeftWidget
+
+# --- Separador simple ---
+<Sep@Widget>:
+    size_hint_y: None
+    height: dp(1)
+    canvas.before:
+        Color:
+            rgba: (1, 1, 1, 0.12)
+        Rectangle:
+            size: self.size
+            pos: self.pos
+
+<CashierScreen>:
+    name: "cashier"
+
+    # Contenedor raíz debe tener EXACTAMENTE ScreenManager y MDNavigationDrawer
+    MDNavigationLayout:
+
+        # ===== Contenido principal envuelto en ScreenManager =====
+        ScreenManager:
+            Screen:
+
+                MDBoxLayout:
+                    orientation: "vertical"
+
+                    # --- Barra superior ---
+                    MDTopAppBar:
+                        id: top_bar
+                        title: "Punto de Venta - El Buen Chorizo"
+                        elevation: 2
+                        left_action_items: [["menu", lambda x: nav_drawer.set_state("toggle")]]
+
+                    # --- Banner selección (oculto si no hay selección) ---
+                    MDBoxLayout:
+                        id: history_banner
+                        size_hint_y: None
+                        height: 0
+                        opacity: 0
+                        padding: dp(10), dp(6)
+                        md_bg_color: app.theme_cls.bg_dark
+                        MDLabel:
+                            id: history_label
+                            text: ""
+                            theme_text_color: "Secondary"
+                        Widget:
+                        MDIconButton:
+                            icon: "close"
+                            on_release: root._clear_history_banner()
+
+                    # --- Contenido principal ---
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        spacing: dp(10)
+                        padding: dp(10)
+
+                        # --- Columna izquierda (búsqueda + carrito) ---
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            spacing: dp(10)
+
+                            MDTextField:
+                                id: search_field
+                                hint_text: "Buscar producto por nombre..."
+                                on_text: root.search_product(self.text)
+
+                            ScrollView:
+                                size_hint_y: None
+                                height: dp(160)
+                                MDList:
+                                    id: search_results
+
+                            Sep:
+
+                            MDLabel:
+                                text: "Carrito"
+                                bold: True
+                                size_hint_y: None
+                                height: dp(24)
+
+                            Sep:
+
+                            ScrollView:
+                                MDList:
+                                    id: cart_list
+
+                        # --- Columna derecha (totales + método de pago) ---
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            spacing: dp(10)
+                            size_hint_x: 0.4
+
+                            MDCard:
+                                orientation: "vertical"
+                                padding: dp(10)
+                                size_hint_y: None
+                                height: dp(80)
+                                MDLabel:
+                                    text: "Total del Día"
+                                    theme_text_color: "Secondary"
+                                    halign: "center"
+                                MDLabel:
+                                    id: daily_total_label
+                                    text: "$0.00"
+                                    halign: "center"
+                                    font_style: "H6"
+
+                            MDCard:
+                                orientation: "vertical"
+                                padding: dp(10)
+                                size_hint_y: None
+                                height: dp(140)
+                                MDLabel:
+                                    text: "MÉTODO DE PAGO"
+                                    theme_text_color: "Secondary"
+                                    halign: "center"
+                                    size_hint_y: None
+                                    height: dp(20)
+                                MDBoxLayout:
+                                    spacing: dp(10)
+                                    size_hint_y: None
+                                    height: dp(50)
+                                    MDRaisedButton:
+                                        id: efectivo_btn
+                                        text: "Efectivo"
+                                    MDRaisedButton:
+                                        id: debito_btn
+                                        text: "Débito"
+                                    MDRaisedButton:
+                                        id: credito_btn
+                                        text: "Crédito"
+                                    MDRaisedButton:
+                                        id: mp_btn
+                                        text: "Mercado Pago"
+
+                            MDCard:
+                                id: credit_card_options
+                                orientation: "vertical"
+                                padding: dp(10)
+                                size_hint_y: None
+                                height: 0
+                                opacity: 0
+                                disabled: True
+                                MDBoxLayout:
+                                    spacing: dp(10)
+                                    MDDropDownItem:
+                                        id: card_type_item
+                                        text: "Seleccionar tarjeta"
+                                    MDDropDownItem:
+                                        id: installments_item
+                                        text: "1 cuota"
+
+                            MDLabel:
+                                id: surcharge_label
+                                text: ""
+                                theme_text_color: "Error"
+                                halign: "center"
+
+                            MDCard:
+                                orientation: "vertical"
+                                padding: dp(10)
+                                size_hint_y: None
+                                height: dp(80)
+                                MDLabel:
+                                    id: total_label
+                                    text: "Total: $0.00"
+                                    halign: "center"
+                                    font_style: "H6"
+
+                            MDRaisedButton:
+                                text: "FINALIZAR VENTA"
+                                md_bg_color: app.theme_cls.primary_color
+                                on_release: root.confirm_sale()
+
+        # ===== Drawer lateral =====
+        MDNavigationDrawer:
+            id: nav_drawer
+
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(8)
+                padding: dp(8)
+
+                MDLabel:
+                    text: "Acciones"
+                    font_style: "Subtitle1"
+                    size_hint_y: None
+                    height: dp(28)
+
+                Sep:
+
+                ScrollView:
+                    MDList:
+
+                        OneLineIconListItem:
+                            text: "Historial de ventas"
+                            on_release:
+                                nav_drawer.set_state("close")
+                                root.open_sales_history()
+                            IconLeftWidget:
+                                icon: "history"
+
+                        OneLineIconListItem:
+                            text: "Seleccionar cliente"
+                            on_release:
+                                nav_drawer.set_state("close")
+                                root.open_client_selector_table()
+                            IconLeftWidget:
+                                icon: "account-search"
+
+                        OneLineIconListItem:
+                            text: "Venta a NUEVO cliente"
+                            on_release:
+                                nav_drawer.set_state("close")
+                                root.set_new_client_mode(True)
+                            IconLeftWidget:
+                                icon: "account-plus"
+
+                        OneLineIconListItem:
+                            text: "Limpiar selección"
+                            on_release:
+                                nav_drawer.set_state("close")
+                                root._clear_client_selection()
+                            IconLeftWidget:
+                                icon: "close-circle"
+
+                        Sep:
+
+                        OneLineIconListItem:
+                            text: "Cerrar sesión"
+                            on_release:
+                                nav_drawer.set_state("close")
+                                root.logout()
+                            IconLeftWidget:
+                                icon: "logout"

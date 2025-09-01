@@ -1,0 +1,116 @@
+<ProductDialog>:
+    orientation: "vertical"
+    spacing: "12dp"
+    size_hint_y: None
+    height: "300dp"
+    MDTextField:
+        id: product_name
+        hint_text: "Nombre del Producto"
+        mode: "rectangle"
+    MDTextField:
+        id: product_price
+        hint_text: "Precio de Venta por Kg"
+        input_filter: "float"
+        mode: "rectangle"
+    MDTextField:
+        id: product_stock
+        hint_text: "Stock Inicial (Kg)"
+        input_filter: "float"
+        mode: "rectangle"
+  
+
+<UpdatePricesDialog>:
+    orientation: "vertical"
+    spacing: "12dp"
+    size_hint_y: None
+    height: "100dp"
+    MDTextField:
+        id: percentage_field
+        hint_text: "Porcentaje de Aumento (ej. 15)"
+        helper_text: "Use números negativos para descuentos"
+        input_filter: "float"
+        mode: "rectangle"
+<ClientDialogContent@MDBoxLayout>:
+    orientation: "vertical"
+    spacing: "10dp"
+    padding: "12dp"
+    size_hint_y: None
+    height: self.minimum_height   # <- altura según contenido (clave)
+
+    MDTextField:
+        id: name
+        hint_text: "Nombre *"
+        mode: "fill"
+        size_hint_y: None
+        height: dp(56)
+
+    MDTextField:
+        id: phone
+        hint_text: "Teléfono (opcional)"
+        mode: "fill"
+        size_hint_y: None
+        height: dp(56)
+
+    MDTextField:
+        id: email
+        hint_text: "Email (opcional)"
+        mode: "fill"
+        size_hint_y: None
+        height: dp(56)
+
+    MDTextField:
+        id: notes
+        hint_text: "Notas (opcional)"
+        mode: "fill"
+        multiline: True
+        size_hint_y: None
+        height: dp(120)  # área más grande pero fija para evitar empuje
+
+
+<ProviderDialogContent>:
+    orientation: "vertical"
+    spacing: "12dp"
+    size_hint_y: None
+    height: "300dp"
+    MDTextField:
+        id: name
+        hint_text: "Nombre de la Empresa"
+        mode: "rectangle"
+    MDTextField:
+        id: contact
+        hint_text: "Persona de Contacto (Opcional)"
+        mode: "rectangle"
+    MDTextField:
+        id: phone
+        hint_text: "Teléfono (Opcional)"
+        mode: "rectangle"
+    MDTextField:
+        id: email
+        hint_text: "Email (Opcional)"
+        mode: "rectangle"
+
+<WeightDialogContent>:
+    orientation: "vertical"
+    spacing: "12dp"
+    size_hint_y: None
+    height: "180dp"
+    padding: "20dp"
+    MDBoxLayout:
+        adaptive_height: True
+        spacing: "10dp"
+        pos_hint: {"center_x": .5}
+        MDRaisedButton:
+            id: btn_250g
+            text: "1/4 kg"
+        MDRaisedButton:
+            id: btn_500g
+            text: "1/2 kg"
+        MDRaisedButton:
+            id: btn_1kg
+            text: "1 kg"
+    MDTextField:
+        id: weight_field
+        hint_text: "o ingrese peso personalizado (ej. 0.750)"
+        helper_text: "Use '.' para decimales"
+        input_filter: "float"
+        autofocus: True

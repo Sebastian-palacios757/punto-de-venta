@@ -1,0 +1,46 @@
+<LoginScreen>:
+    name: "login"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: dp(24)
+        spacing: dp(16)
+
+        Image:
+            source: "assets/logo.png"   # cambia la ruta si es otra
+            size_hint: (None, None)
+            size: dp(180), dp(180)
+            allow_stretch: True
+            keep_ratio: True
+            pos_hint: {"center_x": .5}
+
+        MDLabel:
+            text: "Iniciar sesión"
+            halign: "center"
+            font_style: "H5"
+            size_hint_y: None
+            height: self.texture_size[1] + dp(12)
+
+        MDTextField:
+            id: username_field
+            hint_text: "Usuario"
+            helper_text: "Ingresá tu usuario"
+            helper_text_mode: "on_focus"
+            icon_left: "account"
+            on_text_validate: root.try_login_on_enter()
+
+        MDTextField:
+            id: password_field
+            hint_text: "Contraseña"
+            helper_text: "Presioná Enter para entrar"
+            helper_text_mode: "on_focus"
+            password: True
+            icon_left: "lock"
+            on_text_validate: root.try_login_on_enter()
+
+        MDRaisedButton:
+            id: login_button
+            text: "Ingresar"
+            pos_hint: {"center_x": .5}
+            disabled: False          # <-- asegúrate de NO dejarlo en True
+            on_release: root.login()

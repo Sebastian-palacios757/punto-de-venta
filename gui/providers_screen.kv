@@ -1,0 +1,19 @@
+#:kivy 2.3.0
+#:import MDBoxLayout kivymd.uix.boxlayout.MDBoxLayout
+#:import MDList kivymd.uix.list.MDList
+#:import ScrollView kivy.uix.scrollview.ScrollView
+#:import TwoLineAvatarIconListItem kivymd.uix.list.TwoLineAvatarIconListItem
+#:import IconLeftWidget kivymd.uix.list.IconLeftWidget
+
+<ProvidersScreen>:
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: "8dp", "8dp"
+
+        ScrollView:
+            MDList:
+                id: provider_list
+                spacing: "2dp"
+                padding: "4dp"
+
+    # Sin FAB. El "+" está en el Top Bar y llama a open_provider_dialog(None)

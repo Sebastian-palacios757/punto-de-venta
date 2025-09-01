@@ -1,0 +1,82 @@
+<ReportsScreen>:
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(8)
+        padding: dp(8)
+
+        # ---------------- Barra de filtros ----------------
+        MDBoxLayout:
+            size_hint_y: None
+            height: dp(56)
+            spacing: dp(8)
+
+            # Tipo de reporte
+            MDDropDownItem:
+                id: report_filter
+                text: "Ventas"
+                on_release: root.report_menu.open()
+
+            # Método de pago (solo Ventas)
+            MDDropDownItem:
+                id: payment_filter
+                text: "Todos"
+                on_release: root.payment_menu.open()
+
+            # Usuario/Cajero (solo Ventas)
+            MDDropDownItem:
+                id: user_filter
+                text: "Todos"
+                on_release: root.user_menu.open()
+
+            # Fechas
+            MDRaisedButton:
+                id: date_from_btn
+                text: "Desde"
+                on_release: root.open_date_picker("from")
+            MDRaisedButton:
+                id: date_to_btn
+                text: "Hasta"
+                on_release: root.open_date_picker("to")
+            MDIconButton:
+                icon: "close"
+                tooltip_text: "Limpiar fechas"
+                on_release: root.clear_dates()
+
+            # Orden
+            MDDropDownItem:
+                id: sort_filter
+                text: "Más recientes"
+                on_release: root.sort_menu.open()
+
+            # Filas por página
+            MDDropDownItem:
+                id: rows_filter
+                text: "5"
+                on_release: root.rows_menu.open()
+
+            # Exportar CSV
+            MDRaisedButton:
+                text: "Exportar CSV"
+                on_release: root.export_csv()
+
+        # ---------------- Tabla a pantalla completa ----------------
+        MDBoxLayout:
+            id: table_container
+            orientation: "vertical"
+            size_hint: 1, 1
+
+        # ---------------- Barra inferior de totales ----------------
+        MDBoxLayout:
+            size_hint_y: None
+            height: dp(36)
+            padding: 0, dp(4)
+            spacing: dp(16)
+
+            MDLabel:
+                id: total_label
+                text: "Registros: 0"
+                halign: "left"
+            MDLabel:
+                id: sum_label
+                text: "Suma: $0,00"
+                halign: "right"

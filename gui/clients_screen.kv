@@ -1,0 +1,14 @@
+#:kivy 2.1.0
+#:import dp kivy.metrics.dp
+#:import MDList kivymd.uix.list.MDList
+
+<ClientsScreen>:
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: dp(8), dp(8)
+
+        ScrollView:
+            MDList:
+                id: client_list
+                spacing: dp(2)
+                padding: dp(4)
